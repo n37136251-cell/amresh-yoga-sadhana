@@ -839,7 +839,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </ul>
           </div>
 
-          <form onsubmit="return handleJourneySubmit(event);" novalidate class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md pt-gutter-xs">
+          <form name="inquiry" method="POST" data-netlify="true" onsubmit="return handleJourneySubmit(event);" novalidate class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md pt-gutter-xs">
+            <input type="hidden" name="form-name" value="inquiry" />
             <div class="flex flex-col gap-gutter-xs">
               <label for="journey-name" class="font-body text-label-lg text-on-surface">Name</label>
               <input id="journey-name" name="name" type="text" required placeholder="Your full name" class="rounded-md border border-outline bg-surface text-on-surface px-gutter-md py-gutter-sm font-body text-body-md focus:border-deep-navy focus:ring-deep-navy">

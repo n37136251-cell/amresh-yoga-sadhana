@@ -259,7 +259,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               </p>
             </div>
 
-            <form id="contact-form" onsubmit="return handleContactSubmit(event)" novalidate class="flex flex-col gap-gutter-md">
+            <form id="contact-form" name="contact" method="POST" data-netlify="true" onsubmit="return handleContactSubmit(event)" novalidate class="flex flex-col gap-gutter-md">
+              <input type="hidden" name="form-name" value="contact" />
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
                 <div class="flex flex-col gap-gutter-xs">
                   <label for="contact-name" class="font-label text-label-sm text-on-surface" data-i18n-en="Full Name" data-i18n-hi="पूरा नाम">Full Name</label>
