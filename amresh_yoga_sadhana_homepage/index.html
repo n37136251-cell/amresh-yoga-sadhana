@@ -839,7 +839,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </ul>
           </div>
 
-          <form name="inquiry" method="POST" data-netlify="true" onsubmit="return handleJourneySubmit(event);" novalidate class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md pt-gutter-xs">
+          <form name="inquiry" method="POST" data-netlify="true" class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md pt-gutter-xs">
             <input type="hidden" name="form-name" value="inquiry" />
             <div class="flex flex-col gap-gutter-xs">
               <label for="journey-name" class="font-body text-label-lg text-on-surface">Name</label>
@@ -861,25 +861,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               </button>
             </div>
           </form>
-          <script>
-            function handleJourneySubmit(event) {
-              event.preventDefault();
-              var name = document.getElementById('journey-name').value.trim();
-              var email = document.getElementById('journey-email').value.trim();
-              var mobile = document.getElementById('journey-mobile').value.trim();
-              var errorEl = document.getElementById('journey-error');
-
-              if (!name || !email || !mobile) {
-                errorEl.textContent = 'Error: Please fill in all details (Name, Email, and Mobile Number).';
-                errorEl.classList.remove('hidden');
-                return false;
-              }
-
-              errorEl.classList.add('hidden');
-              window.location.href = 'thank%20you%20page.html';
-              return false;
-            }
-          </script>
         </div>
 
         <!-- Secondary Card: Mentorship Inquiry -->

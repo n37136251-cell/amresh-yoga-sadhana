@@ -259,7 +259,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               </p>
             </div>
 
-            <form id="contact-form" name="contact" method="POST" data-netlify="true" onsubmit="return handleContactSubmit(event)" novalidate class="flex flex-col gap-gutter-md">
+            <form id="contact-form" name="contact" method="POST" data-netlify="true" class="flex flex-col gap-gutter-md">
               <input type="hidden" name="form-name" value="contact" />
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
                 <div class="flex flex-col gap-gutter-xs">
@@ -434,44 +434,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           el.removeAttribute('hidden');
         });
       }
-    }
-
-    function handleContactSubmit(e) {
-      e.preventDefault();
-      var name = document.getElementById('contact-name').value.trim();
-      var contact = document.getElementById('contact-email').value.trim();
-      var reason = document.getElementById('contact-reason').value;
-      var language = document.getElementById('contact-language').value;
-      var message = document.getElementById('contact-message').value.trim();
-      var errorBox = document.getElementById('contact-error');
-      var successBox = document.getElementById('contact-success');
-
-      if (!name || !contact || !message) {
-        if (errorBox) {
-          errorBox.textContent = 'Error: Please fill in all required details (Full Name, Email or WhatsApp, and Your Message).';
-          errorBox.removeAttribute('hidden');
-        }
-        if (successBox) {
-          successBox.setAttribute('hidden', '');
-        }
-        return false;
-      }
-
-      if (errorBox) {
-        errorBox.setAttribute('hidden', '');
-      }
-      if (successBox) {
-        successBox.removeAttribute('hidden');
-      }
-
-      var waText = 'Namaste! Name: ' + name + ' | Contact: ' + contact + ' | Reason: ' + reason + ' | Language: ' + language + ' | Message: ' + message;
-      var waUrl = 'https://wa.me/918210875180?text=' + encodeURIComponent(waText);
-
-      e.target.reset();
-      setTimeout(function () {
-        window.location.href = waUrl;
-      }, 1500);
-      return false;
     }
   </script>
 
